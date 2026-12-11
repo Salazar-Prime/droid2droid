@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Phone Mirror</string>
+    <string name="tagline">See and control another Android phone from this one, over Wi‑Fi.</string>
+
+    <string name="heading_saved">Your phones</string>
+    <string name="heading_nearby">Found on this Wi‑Fi</string>
+    <string name="heading_setup">Set up the other phone</string>
+    <string name="heading_add_another">Add another phone</string>
+    <string name="setup_steps">1.  On the phone you want to mirror, open Settings → Developer options → Wireless debugging and switch it on. (Developer options appear after tapping Build number seven times under About phone.)\n\n2.  There, tap “Pair device with pairing code”.\n\n3.  That phone shows up on this screen. Tap it and type the six‑digit code.\n\nBoth phones need to be on the same Wi‑Fi. Pairing is needed only once.</string>
+    <string name="long_press_hint">Touch and hold a phone for its options.</string>
+
+    <string name="device_nearby">Ready · %1$s</string>
+    <string name="device_not_seen">Not seen on this Wi‑Fi right now</string>
+    <string name="device_sound_suffix">\u0020· plays its sound here</string>
+    <string name="default_device_name">Android phone</string>
+    <string name="nearby_pairing_title">Phone at %1$s</string>
+    <string name="nearby_pairing_detail">Showing a pairing code — tap to enter it</string>
+    <string name="nearby_connect_title">Phone at %1$s</string>
+    <string name="nearby_connect_detail">Wireless debugging is on, but it is not paired with this phone yet</string>
+
+    <string name="option_sound_on">Play its sound on this phone</string>
+    <string name="option_sound_off">Leave its sound on that phone</string>
+    <string name="option_forget">Forget this phone</string>
+
+    <string name="pair_title">Pair with code</string>
+    <string name="pair_message">Type the six‑digit Wi‑Fi pairing code shown on the other phone.</string>
+    <string name="pair_action">Pair</string>
+    <string name="pair_manually">Pair by address</string>
+    <string name="pair_manual_message">Use this when the other phone does not show up by itself. All four values are on its Wireless debugging screen: the pairing dialog shows an address, port and code, and the screen behind it shows the port to connect to.</string>
+    <string name="pairing_progress">Pairing…</string>
+    <string name="paired_title">Paired</string>
+    <string name="paired_need_port">Pairing worked, but the phone at %1$s was not found for connecting. Close its pairing dialog and type the port shown under “IP address &amp; Port” on its Wireless debugging screen.</string>
+    <string name="hint_code">Pairing code</string>
+    <string name="hint_ip">IP address</string>
+    <string name="hint_pairing_port">Port from the pairing dialog</string>
+    <string name="hint_connect_port">Port from the Wireless debugging screen</string>
+    <string name="hint_port">Port</string>
+
+    <string name="add_by_address">Connect by address</string>
+    <string name="add_by_address_message">For a phone already listening for ADB on a fixed port, such as after “adb tcpip 5555”. It will ask to allow debugging from this phone the first time.</string>
+    <string name="connect_action">Connect</string>
+    <string name="checking_progress">Connecting…</string>
+    <string name="approve_prompt_generic">Tap Allow on the other phone’s “Allow debugging?” prompt.</string>
+
+    <string name="error_fill_in">Fill in the address and the ports first.</string>
+    <string name="error_code_length">The pairing code has six digits.</string>
+    <string name="error_wrong_code">That code was not accepted. Check the six digits on the other phone and try again.</string>
+    <string name="error_pairing_unreachable">Could not reach the other phone’s pairing dialog. Keep the dialog open, make sure both phones are on the same Wi‑Fi, and try again.</string>
+    <string name="error_needs_pairing">That phone has not been paired with this one. On it, open Wireless debugging and tap “Pair device with pairing code”; it will then appear here asking for the code.</string>
+    <string name="error_address_not_authorized">That phone refused this phone’s key. Allow the debugging prompt on it, or pair with a code instead.</string>
+    <string name="error_address_unreachable">Nothing answered at %1$s:%2$d. Check the address and that both phones are on the same Wi‑Fi.</string>
+
+    <string name="connecting_to">Connecting to %1$s…</string>
+    <string name="looking_for">Looking for %1$s on this Wi‑Fi…</string>
+    <string name="starting_mirror">Starting the mirror on %1$s…</string>
+    <string name="approve_prompt">Tap Allow on the “Allow debugging?” prompt on %1$s.</string>
+    <string name="retry">Try again</string>
+    <string name="error_unreachable">Could not reach %1$s.\n\nCheck that both phones are on the same Wi‑Fi and that Wireless debugging is still on, on the other phone.</string>
+    <string name="error_not_paired">%1$s no longer accepts this phone.\n\nForget it in the list and pair it again with a new code.</string>
+    <string name="error_not_approved">%1$s did not allow debugging from this phone.\n\nTry again and tap Allow on its prompt.</string>
+    <string name="error_lost">The connection to %1$s was lost.</string>
+    <string name="error_generic">Could not mirror %1$s.</string>
+    <string name="error_unexpected_video">The other phone sent a video format this app does not play.</string>
+    <string name="audio_unavailable">The other phone could not share its sound. It needs Android 11 or newer.</string>
+
+    <string name="remote_back">Back on the other phone</string>
+    <string name="remote_home">Home on the other phone</string>
+    <string name="remote_recents">Recent apps on the other phone</string>
+    <string name="keyboard">Type on the other phone</string>
+    <string name="more">More controls</string>
+    <string name="stop_mirroring">Stop mirroring</string>
+    <string name="remote_power">Power button</string>
+    <string name="remote_volume_up">Volume up</string>
+    <string name="remote_volume_down">Volume down</string>
+    <string name="remote_notifications">Open notifications</string>
+    <string name="remote_rotate">Rotate</string>
+    <string name="remote_screen_off">Turn its screen off (keeps mirroring)</string>
+    <string name="remote_screen_on">Turn its screen back on</string>
+</resources>
