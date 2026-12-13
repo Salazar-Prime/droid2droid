@@ -32,12 +32,20 @@ the address, both ports and the code from its Wireless debugging screen.
 
 ## Mirroring
 
-Tap a saved phone. Touches on the picture go to the other phone. The bar under
-the picture has Back, Home, Recent apps, a keyboard button for typing on the
-other phone, **More controls** (Power, Volume up and down, Open notifications,
-Rotate, and turning the other phone's screen off while mirroring continues) and
-**Stop mirroring**. Your phone's own Back and volume buttons keep acting on your
-phone.
+Tap a saved phone. The picture fills the screen and touches on it go to the
+other phone, so its own navigation and its on-screen keyboard work as they do on
+the phone itself.
+
+A small floating button holds what touch cannot reach: **Power button**,
+**Volume up** and **Volume down**, **Rotate**, turning the other phone's screen
+off while mirroring continues, and **Stop mirroring**. Drag the button to move
+it; it rests against the nearer side and stays where you leave it. Rotate holds
+while the other phone's auto-rotate is off; with it on, that phone turns back to
+match how it is being held.
+
+Your phone's status and navigation bars are hidden while mirroring; swipe in
+from the top or bottom edge to bring them back for a moment. Its own Back and
+volume buttons keep acting on your phone.
 
 Leaving the app or tapping Stop mirroring ends the session, and the scrcpy
 server on the other phone exits with it.
@@ -133,7 +141,8 @@ bash tests/emulator.sh emulator-5586 emulator-5584
 
 End-to-end check on two running emulators that share the emulator's virtual
 Wi‑Fi: the first runs the app and mirrors the second by address. It checks that
-a picture arrives, that the Home button reaches the mirrored emulator and that
+a picture arrives, that a touch on the picture lands on the same spot of the
+mirrored emulator, that Rotate in the floating button's menu turns it, and that
 stopping ends the server there. It refuses anything that is not an emulator,
 installs only on the first one, and leaves one saved phone in the app there. It
 needs `python3`.

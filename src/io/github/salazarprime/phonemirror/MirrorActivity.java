@@ -6,7 +6,6 @@ import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Build;
 import android.os.Bundle;
-import android.text.InputType;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -19,12 +18,7 @@ import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
-import android.view.inputmethod.BaseInputConnection;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 import android.widget.TextView;
@@ -38,7 +32,10 @@ import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.security.GeneralSecurityException;
 
-/** Shows one paired phone's screen and passes touches, navigation and typing back to it. */
+/**
+ * Shows one paired phone's screen across the whole display and passes touches back to it.
+ * A small floating button holds the few controls that touch cannot reach.
+ */
 public final class MirrorActivity extends Activity implements SurfaceHolder.Callback {
     static final String EXTRA_DEVICE_ID = "device";
 
@@ -56,7 +53,7 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
     private LinearLayout statusPanel;
     private TextView statusText;
     private TextView retryButton;
-    private KeyboardBridge keyboard;
+    private FloatingButton controls;
     private Worker worker;
     private boolean surfaceReady;
     private boolean remoteScreenOff;
@@ -78,8 +75,6 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
             return;
         }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
-                | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
         setContentView(buildLayout());
         hideSystemBars();
     }
@@ -92,27 +87,27 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
     // ---- layout ----
 
     private View buildLayout() {
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF000000);
-
         stage = new FrameLayout(this);
+        stage.setBackgroundColor(0xFF000000);
         surface = new SurfaceView(this);
+        surface.setContentDescription(getString(R.string.picture));
         surface.getHolder().addCallback(this);
         stage.addView(surface, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER));
-        keyboard = new KeyboardBridge(this);
-        stage.addView(keyboard, new FrameLayout.LayoutParams(1, 1));
         stage.addView(buildStatusPanel(), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
+        // Last, so it stays on top: it is also the way out when the status panel is showing.
+        controls = new FloatingButton(this, R.drawable.ic_more, getString(R.string.controls));
+        controls.setOnClickListener(this::showControls);
+        stage.addView(controls, new FrameLayout.LayoutParams(controls.size(), controls.size()));
         stage.setOnTouchListener((view, event) -> onStageTouch(event));
         stage.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            if (r - l != or - ol || b - t != ob - ot) fitVideo();
+            if (r - l != or - ol || b - t != ob - ot) {
+                fitVideo();
+                controls.place();
+            }
         });
-        root.addView(stage, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        root.addView(buildBar(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-        return root;
+        return stage;
     }
 
     private View buildStatusPanel() {
@@ -136,43 +131,14 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
         return statusPanel;
     }
 
-    private View buildBar() {
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setBackgroundColor(Ui.BACKGROUND);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        addBarButton(bar, R.drawable.ic_nav_back, R.string.remote_back, view -> {
-            send(ControlMessages.backOrScreenOn(ControlMessages.ACTION_DOWN));
-            send(ControlMessages.backOrScreenOn(ControlMessages.ACTION_UP));
-        });
-        addBarButton(bar, R.drawable.ic_nav_home, R.string.remote_home,
-                view -> pressKey(ControlMessages.KEYCODE_HOME));
-        addBarButton(bar, R.drawable.ic_nav_recents, R.string.remote_recents,
-                view -> pressKey(ControlMessages.KEYCODE_APP_SWITCH));
-        addBarButton(bar, R.drawable.ic_keyboard, R.string.keyboard, view -> keyboard.toggle());
-        addBarButton(bar, R.drawable.ic_more, R.string.more, this::showMoreMenu);
-        addBarButton(bar, R.drawable.ic_close, R.string.stop_mirroring, view -> finish());
-        return bar;
-    }
-
-    private void addBarButton(LinearLayout bar, int icon, int description, View.OnClickListener action) {
-        ImageView button = new ImageView(this);
-        button.setImageResource(icon);
-        button.setScaleType(ImageView.ScaleType.CENTER);
-        button.setContentDescription(getString(description));
-        button.setBackground(Ui.card(this, 0x00000000, 24));
-        button.setOnClickListener(action);
-        bar.addView(button, new LinearLayout.LayoutParams(0, Ui.dp(this, 52), 1f));
-    }
-
-    private void showMoreMenu(View anchor) {
+    private void showControls(View anchor) {
         PopupMenu menu = new PopupMenu(this, anchor);
         menu.getMenu().add(0, 1, 0, R.string.remote_power);
         menu.getMenu().add(0, 2, 0, R.string.remote_volume_up);
         menu.getMenu().add(0, 3, 0, R.string.remote_volume_down);
-        menu.getMenu().add(0, 4, 0, R.string.remote_notifications);
-        menu.getMenu().add(0, 5, 0, R.string.remote_rotate);
-        menu.getMenu().add(0, 6, 0, remoteScreenOff ? R.string.remote_screen_on : R.string.remote_screen_off);
+        menu.getMenu().add(0, 4, 0, R.string.remote_rotate);
+        menu.getMenu().add(0, 5, 0, remoteScreenOff ? R.string.remote_screen_on : R.string.remote_screen_off);
+        menu.getMenu().add(0, 6, 0, R.string.stop_mirroring);
         menu.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
                 case 1:
@@ -185,14 +151,16 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
                     pressKey(ControlMessages.KEYCODE_VOLUME_DOWN);
                     break;
                 case 4:
-                    send(ControlMessages.expandNotifications());
-                    break;
-                case 5:
                     send(ControlMessages.rotate());
                     break;
+                case 5:
+                    if (session != null) {
+                        remoteScreenOff = !remoteScreenOff;
+                        send(ControlMessages.displayPower(!remoteScreenOff));
+                    }
+                    break;
                 default:
-                    remoteScreenOff = !remoteScreenOff;
-                    send(ControlMessages.displayPower(!remoteScreenOff));
+                    finish();
                     break;
             }
             return true;
@@ -200,16 +168,24 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
         menu.show();
     }
 
+    /**
+     * Gives the picture the whole display: no status or navigation bar, and laid out
+     * edge to edge so the room they leave is used. The theme extends this to the strip
+     * beside a camera cutout.
+     */
     @SuppressWarnings("deprecation")
     private void hideSystemBars() {
         if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController controller = getWindow().getInsetsController();
             if (controller == null) return;
             controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
             controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
         } else {
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
         }
     }
 
@@ -284,114 +260,20 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
     }
 
     /**
-     * Keys from a hardware keyboard, and the special keys an on-screen keyboard sends as
-     * events, go to the other phone. This phone keeps Back and its own volume keys.
+     * Keys from a keyboard attached to this phone go to the other phone. This phone keeps
+     * Back, its own volume keys and the system's keys.
      */
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         int keyCode = event.getKeyCode();
         boolean local = keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_VOLUME_UP
                 || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_MUTE
                 || event.isSystem();
-        if (local || session == null || keyboard == null || !keyboard.hasFocus()) {
-            return super.dispatchKeyEvent(event);
-        }
+        if (local || session == null) return super.dispatchKeyEvent(event);
         if (event.getAction() == KeyEvent.ACTION_DOWN || event.getAction() == KeyEvent.ACTION_UP) {
             send(ControlMessages.key(event.getAction() == KeyEvent.ACTION_DOWN ? ControlMessages.ACTION_DOWN
                     : ControlMessages.ACTION_UP, keyCode, event.getRepeatCount(), event.getMetaState()));
         }
         return true;
-    }
-
-    /**
-     * An invisible text target for this phone's on-screen keyboard. Whatever the keyboard
-     * produces is replayed on the other phone as typed text and backspaces.
-     */
-    private final class KeyboardBridge extends View {
-        /** Text the keyboard is still composing, which has already been typed remotely. */
-        private String composing = "";
-
-        KeyboardBridge(Context context) {
-            super(context);
-            setFocusable(true);
-            setFocusableInTouchMode(true);
-        }
-
-        void toggle() {
-            InputMethodManager input = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-            if (!hasFocus()) requestFocus();
-            if (getRootWindowInsets() != null && Build.VERSION.SDK_INT >= 30
-                    && getRootWindowInsets().isVisible(WindowInsets.Type.ime())) {
-                input.hideSoftInputFromWindow(getWindowToken(), 0);
-            } else {
-                input.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT);
-            }
-        }
-
-        @Override public boolean onCheckIsTextEditor() {
-            return true;
-        }
-
-        @Override public InputConnection onCreateInputConnection(EditorInfo attributes) {
-            // A "visible password" field makes keyboards commit each character at once
-            // instead of holding a word back for suggestions.
-            attributes.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                    | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS;
-            attributes.imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_FLAG_NO_FULLSCREEN
-                    | EditorInfo.IME_ACTION_NONE;
-            composing = "";
-            return new BaseInputConnection(this, false) {
-                @Override public boolean commitText(CharSequence text, int newCursorPosition) {
-                    retype(text.toString());
-                    composing = "";
-                    return true;
-                }
-
-                @Override public boolean setComposingText(CharSequence text, int newCursorPosition) {
-                    retype(text.toString());
-                    composing = text.toString();
-                    return true;
-                }
-
-                @Override public boolean finishComposingText() {
-                    composing = "";
-                    return true;
-                }
-
-                @Override public boolean deleteSurroundingText(int beforeLength, int afterLength) {
-                    for (int i = 0; i < beforeLength; i++) pressKey(ControlMessages.KEYCODE_DEL);
-                    return true;
-                }
-            };
-        }
-
-        /** Makes the remote text end in {@code text} where it currently ends in the composing text. */
-        private void retype(String text) {
-            int common = 0;
-            int limit = Math.min(text.length(), composing.length());
-            while (common < limit && text.charAt(common) == composing.charAt(common)) common++;
-            for (int i = composing.codePointCount(common, composing.length()); i > 0; i--) {
-                pressKey(ControlMessages.KEYCODE_DEL);
-            }
-            String added = text.substring(common);
-            int start = 0;
-            for (int i = 0; i <= added.length(); i++) {
-                boolean newline = i < added.length() && added.charAt(i) == '\n';
-                if (i < added.length() && !newline) continue;
-                if (i > start) sendText(added.substring(start, i));
-                if (newline) pressKey(ControlMessages.KEYCODE_ENTER);
-                start = i + 1;
-            }
-        }
-
-        private void sendText(String text) {
-            // Stay well inside scrcpy's limit of 300 bytes per message.
-            for (int offset = 0; offset < text.length(); ) {
-                int end = Math.min(text.length(), offset + 64);
-                if (end < text.length() && Character.isHighSurrogate(text.charAt(end - 1))) end--;
-                send(ControlMessages.text(text.substring(offset, end)));
-                offset = end;
-            }
-        }
     }
 
     // ---- session lifecycle: tied to the surface, which exists only while visible ----

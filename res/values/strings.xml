@@ -64,16 +64,12 @@
     <string name="error_unexpected_video">The other phone sent a video format this app does not play.</string>
     <string name="audio_unavailable">The other phone could not share its sound. It needs Android 11 or newer.</string>
 
-    <string name="remote_back">Back on the other phone</string>
-    <string name="remote_home">Home on the other phone</string>
-    <string name="remote_recents">Recent apps on the other phone</string>
-    <string name="keyboard">Type on the other phone</string>
-    <string name="more">More controls</string>
+    <string name="picture">The other phone\'s screen</string>
+    <string name="controls">Controls for the other phone</string>
     <string name="stop_mirroring">Stop mirroring</string>
     <string name="remote_power">Power button</string>
     <string name="remote_volume_up">Volume up</string>
     <string name="remote_volume_down">Volume down</string>
-    <string name="remote_notifications">Open notifications</string>
     <string name="remote_rotate">Rotate</string>
     <string name="remote_screen_off">Turn its screen off (keeps mirroring)</string>
     <string name="remote_screen_on">Turn its screen back on</string>

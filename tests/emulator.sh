@@ -33,7 +33,17 @@ wait_for() {
 focus() { adb -s "$1" shell dumpsys window | grep mCurrentFocus || true; }
 viewer_shows() { [[ "$(focus "$VIEWER")" == *"$1"* ]]; }
 settings_open() { [[ "$(focus "$MIRRORED")" == *com.android.settings* ]]; }
-settings_closed() { ! settings_open; }
+# What the mirrored emulator's own screen shows, and which way up it is.
+mirrored_shows() { python3 "$TEST_DIR/emulator_ui.py" "$MIRRORED" shows "$1"; }
+shape() { python3 "$TEST_DIR/emulator_ui.py" "$MIRRORED" size; }
+shape_is() { [[ "$(shape)" == "$1" ]]; }
+shape_is_not() { local now; now="$(shape)" && [[ -n "$now" && "$now" != "$1" ]]; }
+# One item of the floating button's menu.
+control() {
+  ui tap "Controls for the other phone"
+  sleep 1
+  ui tap "$1"
+}
 # The brackets keep the pattern from matching the shell that runs it.
 servers() { mirrored shell "pgrep -f 'com.genymobile.scrcpy.[S]erver' | wc -l" | tr -d '[:space:]'; }
 server_running() { [[ "$(servers)" != 0 ]]; }
@@ -60,9 +70,14 @@ for serial in "$VIEWER" "$MIRRORED"; do
 done
 viewer shell am force-stop "$PACKAGE"
 wait_for 15 "an earlier mirror of $MIRRORED to end" server_stopped
-# Something with detail in it to look at, and something for the Home button to leave.
+# Something with detail in it to look at, and a list whose first item a touch can open.
 mirrored shell am start --activity-clear-task -a android.settings.SETTINGS >/dev/null
 wait_for 15 "Settings on $MIRRORED" settings_open
+# Rotate holds only while auto-rotate is off: with it on, the emulator's sensor turns the
+# screen straight back. Lock it upright for the test and put its setting back afterwards.
+TURNING="$(mirrored shell wm user-rotation | tr -d '\r')"
+trap 'mirrored shell wm user-rotation $TURNING >/dev/null 2>&1 || true' EXIT
+mirrored shell wm user-rotation lock 0
 
 viewer shell am start -n "$PACKAGE/.MainActivity" >/dev/null
 wait_for 15 "the list of phones" viewer_shows MainActivity
@@ -74,11 +89,21 @@ wait_for 20 "the mirror server on $MIRRORED" server_running
 wait_for 30 "the picture" picture_showing
 echo "Picture is showing"
 
-ui tap "Home on the other phone"
-wait_for 15 "Home to reach $MIRRORED" settings_closed
-echo "Home button reached $MIRRORED"
+# "Airplane mode" is on the Network & internet page and not on the first page of Settings,
+# so it shows only if the touch landed on that item and not on a neighbour.
+if mirrored_shows "Airplane mode"; then fail "Settings on $MIRRORED did not open on its first page"; fi
+ui tap-picture "$MIRRORED" "Network & internet"
+wait_for 15 "the touch to open Network & internet on $MIRRORED" mirrored_shows "Airplane mode"
+echo "A touch on the picture landed on the same spot of $MIRRORED"
 
-ui tap "Stop mirroring"
+UPRIGHT="$(shape)"
+control "Rotate"
+wait_for 15 "Rotate to turn $MIRRORED" shape_is_not "$UPRIGHT"
+control "Rotate"
+wait_for 15 "Rotate to turn $MIRRORED back" shape_is "$UPRIGHT"
+echo "The floating button's Rotate turned $MIRRORED and turned it back"
+
+control "Stop mirroring"
 wait_for 15 "the list of phones after stopping" viewer_shows MainActivity
 wait_for 15 "the mirror server on $MIRRORED to exit" server_stopped
 echo PHONE_MIRROR_EMULATOR_OK
