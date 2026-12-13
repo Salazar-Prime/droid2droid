@@ -1,8 +1,9 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Rect;
 import android.os.Build;
 import android.os.Bundle;
@@ -39,7 +40,7 @@ import java.security.GeneralSecurityException;
 public final class MirrorActivity extends Activity implements SurfaceHolder.Callback {
     static final String EXTRA_DEVICE_ID = "device";
 
-    private static final String TAG = "PhoneMirror";
+    private static final String TAG = "Droid2Droid";
 
     private static final String SERVER_ASSET = "scrcpy-server.jar";
     private static final int CONNECT_TIMEOUT_MS = 4_000;
@@ -53,6 +54,7 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
     private LinearLayout statusPanel;
     private TextView statusText;
     private TextView retryButton;
+    private Ui ui;
     private FloatingButton controls;
     private Worker worker;
     private boolean surfaceReady;
@@ -66,6 +68,14 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
         return new Intent(context, MirrorActivity.class).putExtra(EXTRA_DEVICE_ID, device.id());
     }
 
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        // This screen is dark whatever the phone's setting, so the picture is never framed in white.
+        Configuration night = new Configuration();
+        night.uiMode = Configuration.UI_MODE_NIGHT_YES;
+        applyOverrideConfiguration(night);
+    }
+
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         store = new DeviceStore(this);
@@ -75,6 +85,7 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
             return;
         }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        ui = new Ui(this);
         setContentView(buildLayout());
         hideSystemBars();
     }
@@ -114,15 +125,15 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
         statusPanel = new LinearLayout(this);
         statusPanel.setOrientation(LinearLayout.VERTICAL);
         statusPanel.setGravity(Gravity.CENTER);
-        statusPanel.setBackgroundColor(Ui.BACKGROUND);
+        statusPanel.setBackgroundColor(ui.canvas);
         statusPanel.setClickable(true);
         int margin = Ui.dp(this, 32);
         statusPanel.setPadding(margin, margin, margin, margin);
-        statusText = Ui.text(this, "", 16, Ui.TEXT);
+        statusText = ui.text("", 16, ui.ink);
         statusText.setGravity(Gravity.CENTER);
         statusText.setLineSpacing(Ui.dp(this, 4), 1f);
         statusPanel.addView(statusText);
-        retryButton = Ui.button(this, getString(R.string.retry), true);
+        retryButton = ui.button(getString(R.string.retry), true);
         retryButton.setOnClickListener(view -> restartSession());
         LinearLayout.LayoutParams retryParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -326,7 +337,7 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
 
     private void showStatus(String message, boolean failed) {
         statusText.setText(message);
-        statusText.setTextColor(failed ? Ui.WARNING : Ui.TEXT);
+        statusText.setTextColor(failed ? ui.danger : ui.ink);
         retryButton.setVisibility(failed ? View.VISIBLE : View.GONE);
         statusPanel.setVisibility(View.VISIBLE);
     }

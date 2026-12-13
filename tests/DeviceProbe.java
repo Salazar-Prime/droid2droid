@@ -1,4 +1,4 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -20,7 +20,7 @@ public final class DeviceProbe {
         for (int i = 4; i < args.length; i++) {
             if ("pair".equals(args[i])) {
                 String guid = AdbPairing.pair(host, Integer.parseInt(args[i + 1]), args[i + 2], key,
-                        "phone-mirror-probe", 10_000);
+                        "droid2droid-probe", 10_000);
                 System.out.println("paired guid=" + guid);
                 i += 2;
             } else if ("audio".equals(args[i])) {
@@ -29,7 +29,7 @@ public final class DeviceProbe {
         }
 
         long started = System.currentTimeMillis();
-        try (AdbConnection adb = AdbConnection.connect(host, port, key, "phone-mirror-probe", 5_000,
+        try (AdbConnection adb = AdbConnection.connect(host, port, key, "droid2droid-probe", 5_000,
                 () -> System.out.println("approval needed on the device"))) {
             System.out.println("connected tls=" + adb.isTls() + " model=" + adb.bannerProperty("ro.product.model")
                     + " maxPayload=" + adb.maxPayload() + " in " + (System.currentTimeMillis() - started) + " ms");
@@ -40,9 +40,9 @@ public final class DeviceProbe {
             // A payload larger than one packet exercises write flow control and chunking.
             byte[] large = new byte[900_000];
             for (int i = 0; i < large.length; i++) large[i] = (byte) (i * 31 + (i >> 8));
-            AdbSync.push(adb, large, "/data/local/tmp/phone-mirror-probe.bin", 0644);
-            String size = adb.shell("stat -c %s /data/local/tmp/phone-mirror-probe.bin; "
-                    + "rm /data/local/tmp/phone-mirror-probe.bin").trim();
+            AdbSync.push(adb, large, "/data/local/tmp/droid2droid-probe.bin", 0644);
+            String size = adb.shell("stat -c %s /data/local/tmp/droid2droid-probe.bin; "
+                    + "rm /data/local/tmp/droid2droid-probe.bin").trim();
             check("900000".equals(size), "pushed size was: " + size);
 
             ScrcpySession.Options options = new ScrcpySession.Options();

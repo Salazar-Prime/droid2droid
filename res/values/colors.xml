@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light palette: sage paper, forest ink, mint and gold. res/values-night holds the dark one. -->
+<resources>
+    <color name="canvas">#EEF5F1</color>
+    <color name="surface">#FBFDFB</color>
+    <color name="field">#E2EDE6</color>
+    <color name="ink">#0B241D</color>
+    <color name="ink_secondary">#4D6359</color>
+    <color name="stroke">#C0D5CA</color>
+    <color name="mint">#237C56</color>
+    <color name="on_mint">#FBFDFB</color>
+    <color name="gold">#A86C08</color>
+    <color name="danger">#C33128</color>
+    <color name="ripple">#33237C56</color>
+</resources>

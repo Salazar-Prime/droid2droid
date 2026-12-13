@@ -1,4 +1,4 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;

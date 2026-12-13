@@ -1,8 +1,8 @@
 # Sourced by build.sh and tests/test.sh. Fetches the pinned third-party files this app
 # needs into the ignored .deps directory and verifies every checksum.
-# Expects MIRROR_DIR to be set; PHONE_MIRROR_DEPS_DIR moves the directory elsewhere.
+# Expects MIRROR_DIR to be set; DROID2DROID_DEPS_DIR moves the directory elsewhere.
 
-MIRROR_DEPS="${PHONE_MIRROR_DEPS_DIR:-$MIRROR_DIR/.deps}"
+MIRROR_DEPS="${DROID2DROID_DEPS_DIR:-$MIRROR_DIR/.deps}"
 BCPROV_JAR="$MIRROR_DEPS/bcprov-jdk18on-1.83.jar"
 BCTLS_JAR="$MIRROR_DEPS/bctls-jdk18on-1.83.jar"
 BCUTIL_JAR="$MIRROR_DEPS/bcutil-jdk18on-1.83.jar"

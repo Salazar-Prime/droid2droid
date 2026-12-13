@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Phone Mirror</string>
+    <string name="app_name">Droid2Droid</string>
     <string name="tagline">See and control another Android phone from this one, over Wi‑Fi.</string>
 
     <string name="heading_saved">Your phones</string>

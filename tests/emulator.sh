@@ -4,14 +4,14 @@
 # on the mirrored emulator.
 set -euo pipefail
 if [[ $# -ne 2 || ! "$1" =~ ^emulator-[0-9]+$ || ! "$2" =~ ^emulator-[0-9]+$ || "$1" == "$2" ]]; then
-  echo "Usage: bash phone-mirror/tests/emulator.sh <viewer emulator-NNNN> <mirrored emulator-NNNN>" >&2
+  echo "Usage: bash droid2droid/tests/emulator.sh <viewer emulator-NNNN> <mirrored emulator-NNNN>" >&2
   exit 2
 fi
 VIEWER="$1"
 MIRRORED="$2"
 TEST_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MIRROR_DIR="$(cd "$TEST_DIR/.." && pwd)"
-PACKAGE=io.github.salazarprime.phonemirror
+PACKAGE=io.github.salazarprime.droid2droid
 
 viewer() { adb -s "$VIEWER" "$@"; }
 mirrored() { adb -s "$MIRRORED" "$@"; }
@@ -19,7 +19,7 @@ ui() { python3 "$TEST_DIR/emulator_ui.py" "$VIEWER" "$@"; }
 property() { adb -s "$1" shell getprop "$2" | tr -d '\r'; }
 fail() {
   printf 'FAILED: %s\n' "$1" >&2
-  viewer logcat -d -s PhoneMirror:V AndroidRuntime:E 2>/dev/null | tail -n 30 >&2 || true
+  viewer logcat -d -s Droid2Droid:V AndroidRuntime:E 2>/dev/null | tail -n 30 >&2 || true
   exit 1
 }
 wait_for() {
@@ -63,7 +63,7 @@ viewer shell ping -c 1 -W 3 "$ADDRESS" >/dev/null \
   || { echo "$VIEWER cannot reach $MIRRORED at $ADDRESS; the two emulators are not on one network." >&2; exit 2; }
 
 bash "$MIRROR_DIR/build.sh"
-viewer install -r "$MIRROR_DIR/phone-mirror.apk"
+viewer install -r "$MIRROR_DIR/droid2droid.apk"
 for serial in "$VIEWER" "$MIRRORED"; do
   adb -s "$serial" shell input keyevent KEYCODE_WAKEUP
   adb -s "$serial" shell wm dismiss-keyguard
@@ -106,4 +106,4 @@ echo "The floating button's Rotate turned $MIRRORED and turned it back"
 control "Stop mirroring"
 wait_for 15 "the list of phones after stopping" viewer_shows MainActivity
 wait_for 15 "the mirror server on $MIRRORED to exit" server_stopped
-echo PHONE_MIRROR_EMULATOR_OK
+echo DROID2DROID_EMULATOR_OK

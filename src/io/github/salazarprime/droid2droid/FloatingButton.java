@@ -1,4 +1,4 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -45,11 +45,11 @@ final class FloatingButton extends ImageView {
         margin = Ui.dp(context, 8);
         touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
 
-        // Dark with a light rim, so it shows on both bright and dark pictures.
+        // Dark green glass with a mint rim, so it shows on both bright and dark pictures.
         GradientDrawable shape = new GradientDrawable();
         shape.setShape(GradientDrawable.OVAL);
-        shape.setColor(0xCC0B1512);
-        shape.setStroke(Ui.dp(context, 1), 0x99FFFFFF);
+        shape.setColor(0xD90E2F28);
+        shape.setStroke(Ui.dp(context, 1), 0xB3A8F2CC);
         GradientDrawable mask = new GradientDrawable();
         mask.setShape(GradientDrawable.OVAL);
         mask.setColor(0xFFFFFFFF);

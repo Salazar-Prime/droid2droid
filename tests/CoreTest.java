@@ -1,4 +1,4 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 import java.io.File;
 import java.math.BigInteger;
@@ -24,7 +24,7 @@ public final class CoreTest {
         pairingDeliversKeyAndRejectsWrongCode();
         challengeAuthentication();
         tlsAuthentication();
-        System.out.println("PHONE_MIRROR_CORE_OK");
+        System.out.println("DROID2DROID_CORE_OK");
     }
 
     /** Parses the text the way adbd does and checks the precomputed Montgomery values. */
@@ -53,7 +53,7 @@ public final class CoreTest {
     }
 
     private static void adbKeyHasAndroidPublicKeyFormAndStableStorage() throws Exception {
-        File directory = Files.createTempDirectory("phone-mirror-key").toFile();
+        File directory = Files.createTempDirectory("droid2droid-key").toFile();
         File file = new File(directory, "adb-key.pk8");
         AdbKey key = AdbKey.loadOrCreate(file);
         check(file.length() > 1000, "key was not stored");

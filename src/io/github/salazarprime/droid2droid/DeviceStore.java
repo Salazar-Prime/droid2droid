@@ -1,4 +1,4 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -53,7 +53,7 @@ final class DeviceStore {
 
     /** The label the other phone shows for this app under "Paired devices". */
     static String identityName() {
-        return "phone-mirror@" + Build.MODEL.replaceAll("[^A-Za-z0-9._-]", "-");
+        return "droid2droid@" + Build.MODEL.replaceAll("[^A-Za-z0-9._-]", "-");
     }
 
     List<Device> all() {

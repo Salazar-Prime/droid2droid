@@ -1,4 +1,4 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 import java.io.Closeable;
 import java.io.DataInputStream;
@@ -23,7 +23,7 @@ final class ScrcpySession implements Closeable {
     static final int AUDIO_SAMPLE_RATE = 48_000;
     static final int AUDIO_CHANNELS = 2;
 
-    private static final String REMOTE_JAR = "/data/local/tmp/phone-mirror-scrcpy-server.jar";
+    private static final String REMOTE_JAR = "/data/local/tmp/droid2droid-scrcpy-server.jar";
     private static final int START_ATTEMPTS = 100;
     private static final int START_RETRY_MS = 100;
     private static final int HEADER_TIMEOUT_MS = 15_000;

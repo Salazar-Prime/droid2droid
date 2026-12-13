@@ -1,15 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Two phones, the smaller one echoing the larger: one screen shown on another. -->
+<!-- A phone whose screen shows another phone, and the touch that reaches it. The same drawing as docs/icon.svg, scaled to the 72dp an adaptive icon shows. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path
-        android:pathData="M39,30 H61 A5,5 0 0 1 66,35 V73 A5,5 0 0 1 61,78 H39 A5,5 0 0 1 34,73 V35 A5,5 0 0 1 39,30 Z"
-        android:fillColor="#00000000" android:strokeColor="#93DCB4" android:strokeWidth="3.2" />
-    <path
-        android:pathData="M56,46 H72 A4,4 0 0 1 76,50 V76 A4,4 0 0 1 72,80 H56 A4,4 0 0 1 52,76 V50 A4,4 0 0 1 56,46 Z"
-        android:fillColor="#93DCB4" />
-    <path
-        android:pathData="M60,75 H68"
-        android:strokeColor="#06281B" android:strokeWidth="2.2" android:strokeLineCap="round" />
+    <!-- A soft shadow under this phone -->
+    <path android:pathData="M47.67,33.38 H60.33 A6.75,6.75 0 0 1 67.08,40.13 V71.07 A6.75,6.75 0 0 1 60.33,77.82 H47.67 A6.75,6.75 0 0 1 40.92,71.07 V40.13 A6.75,6.75 0 0 1 47.67,33.38 Z" android:fillColor="#33020C0A" />
+    <path android:pathData="M47.67,32.48 H60.33 A6.75,6.75 0 0 1 67.08,39.23 V70.17 A6.75,6.75 0 0 1 60.33,76.92 H47.67 A6.75,6.75 0 0 1 40.92,70.17 V39.23 A6.75,6.75 0 0 1 47.67,32.48 Z" android:fillColor="#40020C0A" />
+    <!-- This phone -->
+    <path android:pathData="M47.67,31.78 H60.33 A6.75,6.75 0 0 1 67.08,38.53 V69.47 A6.75,6.75 0 0 1 60.33,76.22 H47.67 A6.75,6.75 0 0 1 40.92,69.47 V38.53 A6.75,6.75 0 0 1 47.67,31.78 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="45.63" android:startY="31.78"
+                android:endX="59.75" android:endY="76.22">
+                <item android:offset="0" android:color="#FFF2FFF7" />
+                <item android:offset="0.34" android:color="#FFC8F3DA" />
+                <item android:offset="0.78" android:color="#FF93DCB4" />
+                <item android:offset="1" android:color="#FF79CBA2" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Its screen -->
+    <path android:pathData="M47.95,35.3 H60.05 A3.52,3.52 0 0 1 63.56,38.81 V69.19 A3.52,3.52 0 0 1 60.05,72.7 H47.95 A3.52,3.52 0 0 1 44.44,69.19 V38.81 A3.52,3.52 0 0 1 47.95,35.3 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="44.44" android:startY="35.3"
+                android:endX="44.44" android:endY="72.7">
+                <item android:offset="0" android:color="#FF04120F" />
+                <item android:offset="1" android:color="#FF0C2A22" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- The other phone, shown on it -->
+    <group android:rotation="-12" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M51.05,44.05 H56.95 A3.09,3.09 0 0 1 60.05,47.15 V62.05 A3.09,3.09 0 0 1 56.95,65.15 H51.05 A3.09,3.09 0 0 1 47.95,62.05 V47.15 A3.09,3.09 0 0 1 51.05,44.05 Z" android:fillColor="#59020C0A" />
+        <path android:pathData="M51.05,43.45 H56.95 A3.09,3.09 0 0 1 60.05,46.55 V61.45 A3.09,3.09 0 0 1 56.95,64.55 H51.05 A3.09,3.09 0 0 1 47.95,61.45 V46.55 A3.09,3.09 0 0 1 51.05,43.45 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="50.13" android:startY="43.45"
+                android:endX="56.66" android:endY="64.55">
+                <item android:offset="0" android:color="#FFF2FFF7" />
+                <item android:offset="0.34" android:color="#FFC8F3DA" />
+                <item android:offset="0.78" android:color="#FF93DCB4" />
+                <item android:offset="1" android:color="#FF79CBA2" />
+            </gradient>
+        </aapt:attr>
+        </path>
+        <path android:pathData="M51.19,45 H56.81 A1.69,1.69 0 0 1 58.5,46.69 V61.31 A1.69,1.69 0 0 1 56.81,63 H51.19 A1.69,1.69 0 0 1 49.5,61.31 V46.69 A1.69,1.69 0 0 1 51.19,45 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="49.5" android:startY="45"
+                android:endX="49.5" android:endY="63">
+                <item android:offset="0" android:color="#FF04120F" />
+                <item android:offset="1" android:color="#FF0C2A22" />
+            </gradient>
+        </aapt:attr>
+        </path>
+        <!-- The touch that reaches it -->
+        <path android:pathData="M50.77,54 a3.23,3.23 0 1 0 6.47,0 a3.23,3.23 0 1 0 -6.47,0 Z"
+            android:strokeColor="#61F0B845" android:strokeWidth="0.42" />
+        <path android:pathData="M52.31,54 a1.69,1.69 0 1 0 3.38,0 a1.69,1.69 0 1 0 -3.38,0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear"
+                    android:startX="54" android:startY="52.31"
+                    android:endX="54" android:endY="55.69">
+                    <item android:offset="0" android:color="#FFFFE4A6" />
+                    <item android:offset="1" android:color="#FFF0B845" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
 </vector>

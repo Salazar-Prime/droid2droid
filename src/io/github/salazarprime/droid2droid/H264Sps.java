@@ -1,4 +1,4 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 /**
  * Reads the picture size out of an H.264 sequence parameter set. The mirrored phone

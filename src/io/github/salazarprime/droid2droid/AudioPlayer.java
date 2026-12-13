@@ -1,4 +1,4 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 import android.media.AudioAttributes;
 import android.media.AudioFormat;

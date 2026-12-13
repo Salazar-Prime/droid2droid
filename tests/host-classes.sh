@@ -3,7 +3,7 @@
 
 HOST_CLASSES="$MIRROR_DIR/out/host-tests"
 HOST_CLASSPATH="$HOST_CLASSES:$BOUNCY_CASTLE"
-MIRROR_SRC="$MIRROR_DIR/src/io/github/salazarprime/phonemirror"
+MIRROR_SRC="$MIRROR_DIR/src/io/github/salazarprime/droid2droid"
 
 rm -rf "$HOST_CLASSES"
 mkdir -p "$HOST_CLASSES"

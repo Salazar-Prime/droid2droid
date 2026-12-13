@@ -1,4 +1,4 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -39,11 +40,13 @@ public final class MainActivity extends Activity {
     private DeviceStore store;
     private Discovery discovery;
     private LinearLayout list;
+    private Ui ui;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         store = new DeviceStore(this);
         discovery = new Discovery(this, this::render);
+        ui = new Ui(this);
         setContentView(buildLayout());
         // Creating the key can take a second on first launch; do it before it is needed.
         background.execute(() -> {
@@ -82,11 +85,21 @@ public final class MainActivity extends Activity {
         int side = Ui.dp(this, 20);
         page.setPadding(side, Ui.dp(this, 28), side, Ui.dp(this, 28));
 
-        TextView title = Ui.text(this, getString(R.string.app_name), 30, Ui.TEXT);
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView mark = new ImageView(this);
+        mark.setImageResource(R.mipmap.ic_launcher);
+        mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams markParams = new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52));
+        markParams.setMarginEnd(Ui.dp(this, 14));
+        header.addView(mark, markParams);
+        TextView title = ui.text(getString(R.string.app_name), 30, ui.ink);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        page.addView(title);
-        TextView subtitle = Ui.text(this, getString(R.string.tagline), 15, Ui.TEXT_SECONDARY);
-        subtitle.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 12));
+        header.addView(title);
+        page.addView(header);
+        TextView subtitle = ui.text(getString(R.string.tagline), 15, ui.inkSecondary);
+        subtitle.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 12));
         page.addView(subtitle);
 
         list = new LinearLayout(this);
@@ -96,9 +109,9 @@ public final class MainActivity extends Activity {
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setPadding(0, Ui.dp(this, 20), 0, 0);
-        TextView pair = Ui.button(this, getString(R.string.pair_manually), false);
+        TextView pair = ui.button(getString(R.string.pair_manually), false);
         pair.setOnClickListener(view -> showManualPairing());
-        TextView address = Ui.button(this, getString(R.string.add_by_address), false);
+        TextView address = ui.button(getString(R.string.add_by_address), false);
         address.setOnClickListener(view -> showAddByAddress());
         LinearLayout.LayoutParams first = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         first.setMarginEnd(Ui.dp(this, 10));
@@ -138,7 +151,7 @@ public final class MainActivity extends Activity {
                 detail = device.host + ":" + device.port;
             }
             if (device.audio) detail += getString(R.string.device_sound_suffix);
-            View row = addRow(device.name, detail, seen || device.guid == null);
+            View row = addRow(device.name, detail, seen || device.guid == null, seen);
             row.setOnClickListener(view -> startActivity(MirrorActivity.intent(this, device)));
             row.setOnLongClickListener(view -> {
                 showDeviceOptions(device);
@@ -159,31 +172,31 @@ public final class MainActivity extends Activity {
         for (Discovery.Service service : fresh) {
             if (service.type.equals(Discovery.PAIRING)) {
                 View row = addRow(getString(R.string.nearby_pairing_title, service.host),
-                        getString(R.string.nearby_pairing_detail), true);
+                        getString(R.string.nearby_pairing_detail), true, true);
                 row.setOnClickListener(view -> showCodeDialog(service));
             } else {
                 View row = addRow(getString(R.string.nearby_connect_title, service.host),
-                        getString(R.string.nearby_connect_detail), false);
+                        getString(R.string.nearby_connect_detail), false, false);
                 row.setOnClickListener(view -> tryUnsaved(service));
             }
         }
 
         addHeading(saved.isEmpty() ? R.string.heading_setup : R.string.heading_add_another);
-        TextView steps = Ui.text(this, getString(R.string.setup_steps), 15, Ui.TEXT_SECONDARY);
+        TextView steps = ui.text(getString(R.string.setup_steps), 15, ui.inkSecondary);
         steps.setLineSpacing(Ui.dp(this, 5), 1f);
-        steps.setBackground(Ui.card(this, Ui.SURFACE, 20));
+        steps.setBackground(ui.card(ui.field, 20));
         int padding = Ui.dp(this, 18);
         steps.setPadding(padding, padding, padding, padding);
         list.addView(steps);
         if (!saved.isEmpty()) {
-            TextView hint = Ui.text(this, getString(R.string.long_press_hint), 13, Ui.TEXT_SECONDARY);
+            TextView hint = ui.text(getString(R.string.long_press_hint), 13, ui.inkSecondary);
             hint.setPadding(Ui.dp(this, 4), Ui.dp(this, 12), 0, 0);
             list.addView(hint);
         }
     }
 
     private void addHeading(int text) {
-        TextView heading = Ui.text(this, getString(text), 13, Ui.ACCENT);
+        TextView heading = ui.text(getString(text), 13, ui.mint);
         heading.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         heading.setAllCaps(true);
         heading.setLetterSpacing(0.08f);
@@ -191,18 +204,23 @@ public final class MainActivity extends Activity {
         list.addView(heading);
     }
 
-    private View addRow(String title, String detail, boolean ready) {
+    /** {@code ready} rows can be opened; {@code live} ones are on the Wi-Fi right now and get the gold mark. */
+    private View addRow(String title, String detail, boolean ready, boolean live) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.VERTICAL);
-        row.setBackground(Ui.card(this, ready ? Ui.SURFACE_HIGH : Ui.SURFACE, 20));
+        row.setBackground(ui.card(ready ? ui.surface : ui.field, 20));
         int padding = Ui.dp(this, 18);
         row.setPadding(padding, Ui.dp(this, 16), padding, Ui.dp(this, 16));
         row.setClickable(true);
         row.setFocusable(true);
-        TextView name = Ui.text(this, title, 18, Ui.TEXT);
+        TextView name = ui.text(title, 18, ui.ink);
         name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         row.addView(name);
-        TextView second = Ui.text(this, detail, 14, ready ? Ui.ACCENT : Ui.TEXT_SECONDARY);
+        TextView second = ui.text(detail, 14, ready ? ui.mint : ui.inkSecondary);
+        if (live) {
+            second.setCompoundDrawablesRelativeWithIntrinsicBounds(ui.dot(ui.gold, 8), null, null, null);
+            second.setCompoundDrawablePadding(Ui.dp(this, 8));
+        }
         second.setPadding(0, Ui.dp(this, 3), 0, 0);
         row.addView(second);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(

@@ -7,7 +7,7 @@ MIRROR_DIR="$(cd "$TEST_DIR/.." && pwd)"
 source "$MIRROR_DIR/deps.sh"
 source "$TEST_DIR/host-classes.sh"
 
-java -cp "$HOST_CLASSPATH" io.github.salazarprime.phonemirror.CoreTest
+java -cp "$HOST_CLASSPATH" io.github.salazarprime.droid2droid.CoreTest
 
 # The same pairing code path, device side, against Google's own client.
 if ! command -v adb >/dev/null 2>&1; then
@@ -29,7 +29,7 @@ cleanup() {
 trap cleanup EXIT
 mkdir -p "$WORK/home"
 
-java -cp "$HOST_CLASSPATH" io.github.salazarprime.phonemirror.PairingTestServer 739205 "$WORK/port" \
+java -cp "$HOST_CLASSPATH" io.github.salazarprime.droid2droid.PairingTestServer 739205 "$WORK/port" \
   > "$WORK/server.log" 2>&1 &
 SERVER_PID="$!"
 for _ in $(seq 1 100); do

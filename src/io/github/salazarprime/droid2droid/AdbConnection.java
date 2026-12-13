@@ -1,4 +1,4 @@
-package io.github.salazarprime.phonemirror;
+package io.github.salazarprime.droid2droid;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -200,7 +200,7 @@ final class AdbConnection implements Closeable {
      */
     void ping(int timeoutMs) throws IOException {
         try {
-            open("phone-mirror-ping:", timeoutMs).close();
+            open("droid2droid-ping:", timeoutMs).close();
         } catch (RefusedException alive) {
             // Any answer proves the link is up.
         }

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Droid2Droid app icon: a phone whose screen shows another phone</title>
+  <defs>
+    <path id="tile" d="M348 0H676C832.4 0 910.6 0 949.7 20.9C976.8 35.4 988.6 47.2 1003.1 74.3C1024 113.4 1024 191.6 1024 348V676C1024 832.4 1024 910.6 1003.1 949.7C988.6 976.8 976.8 988.6 949.7 1003.1C910.6 1024 832.4 1024 676 1024H348C191.6 1024 113.4 1024 74.3 1003.1C47.2 988.6 35.4 976.8 20.9 949.7C0 910.6 0 832.4 0 676V348C0 191.6 0 113.4 20.9 74.3C35.4 47.2 47.2 35.4 74.3 20.9C113.4 0 191.6 0 348 0Z"/>
+    <clipPath id="tile-clip"><use xlink:href="#tile"/></clipPath>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#1a4a3c"/>
+      <stop offset="0.45" stop-color="#0e2f28"/>
+      <stop offset="1" stop-color="#061512"/>
+    </linearGradient>
+    <radialGradient id="tile-glow" cx="0.3" cy="0.06" r="0.85">
+      <stop offset="0" stop-color="#a8f2cc" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#a8f2cc" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#a8f2cc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="0.34" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="0.72" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="mint-fill" x1="0.18" y1="0" x2="0.72" y2="1">
+      <stop offset="0" stop-color="#f2fff7"/>
+      <stop offset="0.34" stop-color="#c8f3da"/>
+      <stop offset="0.78" stop-color="#93dcb4"/>
+      <stop offset="1" stop-color="#79cba2"/>
+    </linearGradient>
+    <linearGradient id="mint-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.3" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cut-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04120f"/>
+      <stop offset="1" stop-color="#0c2a22"/>
+    </linearGradient>
+    <linearGradient id="gold-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe4a6"/>
+      <stop offset="1" stop-color="#f0b845"/>
+    </linearGradient>
+    <filter id="mark-shadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#020c0a" flood-opacity="0.55"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#020c0a" flood-opacity="0.35"/>
+    </filter>
+    <filter id="inner-shadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020c0a" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#tile-clip)">
+    <use xlink:href="#tile" fill="url(#tile-fill)"/>
+    <use xlink:href="#tile" fill="url(#tile-glow)"/>
+    <ellipse cx="330" cy="-40" rx="620" ry="330" fill="#ffffff" opacity="0.07"/>
+
+    <!-- This phone -->
+    <g filter="url(#mark-shadow)"><rect x="326" y="196" width="372" height="632" rx="96" fill="url(#mint-fill)"/></g>
+    <rect x="326" y="196" width="372" height="632" rx="96" fill="none" stroke="url(#mint-rim)" stroke-width="6"/>
+    <!-- Its screen -->
+    <rect x="376" y="251" width="272" height="532" rx="50" fill="#ffffff" opacity="0.28"/>
+    <rect x="376" y="246" width="272" height="532" rx="50" fill="url(#cut-fill)"/>
+    <!-- The other phone, shown on it -->
+    <g transform="rotate(-12 512 512)">
+      <g filter="url(#inner-shadow)"><rect x="426" y="362" width="172" height="300" rx="44" fill="url(#mint-fill)"/></g>
+      <rect x="426" y="362" width="172" height="300" rx="44" fill="none" stroke="url(#mint-rim)" stroke-width="4"/>
+      <rect x="448" y="384" width="128" height="256" rx="24" fill="url(#cut-fill)"/>
+      <!-- The touch that reaches it -->
+      <circle cx="512" cy="512" r="46" fill="none" stroke="#f0b845" stroke-width="6" opacity="0.38"/>
+      <circle cx="512" cy="512" r="24" fill="url(#gold-fill)"/>
+    </g>
+
+    <use xlink:href="#tile" fill="none" stroke="url(#rim-light)" stroke-width="6"/>
+  </g>
+</svg>

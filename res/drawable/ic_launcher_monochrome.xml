@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon in one colour, for themed icons on Android 13 and newer. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF000000" android:fillType="evenOdd"
+        android:pathData="M47.67,31.78 H60.33 A6.75,6.75 0 0 1 67.08,38.53 V69.47 A6.75,6.75 0 0 1 60.33,76.22 H47.67 A6.75,6.75 0 0 1 40.92,69.47 V38.53 A6.75,6.75 0 0 1 47.67,31.78 Z M47.95,35.3 H60.05 A3.52,3.52 0 0 1 63.56,38.81 V69.19 A3.52,3.52 0 0 1 60.05,72.7 H47.95 A3.52,3.52 0 0 1 44.44,69.19 V38.81 A3.52,3.52 0 0 1 47.95,35.3 Z" />
+    <group android:rotation="-12" android:pivotX="54" android:pivotY="54">
+        <path android:fillColor="#FF000000" android:fillType="evenOdd"
+            android:pathData="M51.05,43.45 H56.95 A3.09,3.09 0 0 1 60.05,46.55 V61.45 A3.09,3.09 0 0 1 56.95,64.55 H51.05 A3.09,3.09 0 0 1 47.95,61.45 V46.55 A3.09,3.09 0 0 1 51.05,43.45 Z M51.19,45 H56.81 A1.69,1.69 0 0 1 58.5,46.69 V61.31 A1.69,1.69 0 0 1 56.81,63 H51.19 A1.69,1.69 0 0 1 49.5,61.31 V46.69 A1.69,1.69 0 0 1 51.19,45 Z" />
+        <path android:fillColor="#FF000000" android:pathData="M52.31,54 a1.69,1.69 0 1 0 3.38,0 a1.69,1.69 0 1 0 -3.38,0 Z" />
+    </group>
+</vector>

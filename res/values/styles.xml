@@ -1,20 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+    <!-- res/values-night swaps these two for their dark counterparts. -->
+    <style name="Base" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="BaseDialog" parent="android:Theme.Material.Light.Dialog.Alert" />
+    <bool name="light_bars">true</bool>
+
+    <style name="AppTheme" parent="Base">
         <item name="android:fontFamily">sans</item>
-        <item name="android:colorAccent">#93DCB4</item>
-        <item name="android:colorControlHighlight">#3393DCB4</item>
-        <item name="android:textColorPrimary">#F0FDF6</item>
-        <item name="android:textColorSecondary">#A2BBB0</item>
-        <item name="android:statusBarColor">#061512</item>
-        <item name="android:navigationBarColor">#061512</item>
-        <item name="android:windowBackground">#061512</item>
+        <item name="android:colorAccent">@color/mint</item>
+        <item name="android:colorControlHighlight">@color/ripple</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_secondary</item>
+        <item name="android:colorBackgroundFloating">@color/surface</item>
+        <item name="android:statusBarColor">@color/canvas</item>
+        <item name="android:navigationBarColor">@color/canvas</item>
+        <item name="android:windowBackground">@color/canvas</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+        <item name="android:alertDialogTheme">@style/DialogTheme</item>
+        <item name="android:popupMenuStyle">@style/PopupMenu</item>
     </style>
 
+    <style name="PopupMenu" parent="android:Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/popup_background</item>
+    </style>
+
+    <style name="DialogTheme" parent="BaseDialog">
+        <item name="android:colorAccent">@color/mint</item>
+        <item name="android:colorBackgroundFloating">@color/surface</item>
+        <item name="android:windowBackground">@drawable/popup_background</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_secondary</item>
+    </style>
+
+    <!-- MirrorActivity always uses the dark palette; the window itself is black behind the picture. -->
     <style name="MirrorTheme" parent="AppTheme">
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
         <item name="android:statusBarColor">#000000</item>
         <item name="android:navigationBarColor">#000000</item>
         <item name="android:windowBackground">#000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 </resources>
